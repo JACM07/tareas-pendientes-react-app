@@ -1,15 +1,11 @@
 import { useContext } from "react";
 import { TaskCard } from "./components/TaskCard";
 import {TaskContext} from "./context/TaskContext"
-import { FormularioTarea } from "./components/FormularioTarea";
-
-
+import { TaskForm } from "./components/TaskForm";
 
 function App() {
 
   const {tasks,nuevaTarea,setNuevaTarea}=useContext(TaskContext)
-
-  //TODO: corregir bugs de marcar como completada y eliminar
 
   return(
     <main className="min-h-screen bg-gray-900 text-white flex flex-col items-center p-6">
@@ -22,13 +18,19 @@ function App() {
         Nueva Tarea
       </button>
 
-      {nuevaTarea ? <FormularioTarea/> : null}
+      {nuevaTarea ? <TaskForm/> : null}
 
       {tasks.length < 1 ? <h2 className="text-gray-400 mt-6">No hay tareas pendientes</h2> : null}
 
       <div className="grid gap-4 w-full max-w-lg mt-4">
-        {tasks.map((task,index)=>(
-            <TaskCard key={index} titulo={task.titulo} descripcion={task.descripcion} id={task.id}/>
+        {tasks.map((task) => (
+          <TaskCard
+            key={task.id}                 
+            id={task.id}
+            titulo={task.titulo}
+            descripcion={task.descripcion}
+            completada={task.completada}    
+          />
         ))}
       </div>
       

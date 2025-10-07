@@ -15,31 +15,47 @@ export function TaskContextProvider(props){
     },[]);
 
 
-    function addNewTask(taskTitle, taskDescription){
-    /*[...tasks,task]Copia los elementos de tasks y agregale task*/
-    setTasks([...tasks,{
-      id:tasks.length + 1,
-      titulo:taskTitle,
-      descripcion: taskDescription,
-      completada:false
-    }])
+    function addNewTask(taskTitle, taskDescription) {
+        const newId =
+          typeof crypto !== "undefined" && crypto.randomUUID
+            ? crypto.randomUUID()
+            : Date.now().toString();
+
+        const nueva = {
+          id: newId,
+          titulo: taskTitle,
+          descripcion: taskDescription,
+          completada: false,
+        };
+
+        setTasks((prev) => [...prev, nueva]);
     }
-    
-    function deleteTask(id){
-      const taskNuevo= tasks.filter((task) => task.id !== id);//guarda todos menos el que cumple la condición(el eliminado)
-      setTasks(taskNuevo)
+
+    function deleteTask(id) {
+      setTasks((prev) => prev.filter((task) => task.id !== id));//guarda todos menos el que cumple la condición(el eliminado)
+    }
+
+    function toggleComplete(id) {
+      setTasks((prev) =>
+        prev.map((task) =>
+        task.id === id ? { ...task, completada: !task.completada } : task
+        )
+      );
     }
 
 
     return(
-        <TaskContext.Provider value={{
+        <TaskContext.Provider
+          value={{
             tasks,
             addNewTask,
+            deleteTask,
+            toggleComplete,
             nuevaTarea,
             setNuevaTarea,
-            deleteTask
-        }}>
-            {props.children}
+          }}
+        >
+          {props.children}
         </TaskContext.Provider>
     );
 }

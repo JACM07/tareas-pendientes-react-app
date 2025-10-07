@@ -1,8 +1,7 @@
 import { useContext, useState } from "react";
 import { TaskContext } from "../context/TaskContext";
 
-
-export function FormularioTarea(){
+export function TaskForm(){
     const[titulo,setTitulo]=useState("");
     const[descripcion,setDescripcion]=useState("")
 
